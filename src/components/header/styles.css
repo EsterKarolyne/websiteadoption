@@ -1,0 +1,35 @@
+header {
+    background-color: #f0f0f0; /* Example background color */
+    padding: 15px 0; /* Adjust padding as needed */
+    text-align: center; /* Center align the navigation */
+  }
+  
+  nav {
+    display: flex;
+    justify-content: space-around; /* Distribute links evenly */
+    width: 80%; /* Adjust width as needed */
+    margin: 0 auto; /* Center the navigation */
+  }
+  
+  ul {
+    list-style: none; /* Remove list bullet points */
+    padding: 0; /* Remove list padding */
+    display: flex; /* Arrange list items in a row */
+    justify-content: center; /* Center align list items */
+  }
+  
+  li {
+    margin: 0 15px; /* Adjust spacing between links */
+    font-size: 1.1em; /* Adjust font size as needed */
+    font-weight: bold; /* Make links bold */
+    color: #333; /* Example link color */
+  }
+  
+  li a {
+    text-decoration: none; /* Remove underline from links */
+    color: inherit; /* Inherit link color from the list item */
+  }
+  
+  li a:hover {
+    color: #222; /* Example hover color */
+  }

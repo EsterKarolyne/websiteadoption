@@ -1,0 +1,64 @@
+.banner {
+    background-color: #f0f0f0; /* Example background color */
+    text-align: center;
+    position: relative;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    max-height: 530px;
+    color: rgba(0, 0, 0, 0.5) (or similar);
+background-blend-mode: multiply;
+display: block;
+  }
+
+  .overlay {
+    position: absolute; /* Position the overlay absolutely within the container */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Black with 50% opacity */
+  }
+  
+  .banner-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    
+  }
+  
+  .banner-title {
+    font-size: 1.2em;
+    color: #ffffff;
+  }
+  
+  .banner-heading {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #ffffff;
+  }
+  
+  .banner-actions {
+    display: flex;
+   
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 20px;
+
+    p{
+        color: #ffffff;
+    }
+  }
+  
+  .banner-actions div {
+    text-align: center;
+  }
+  
