@@ -2,6 +2,7 @@
     width: 300px;
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.232);
     padding: 10px;
+    
   }
   
   .animal-card-image {
@@ -16,10 +17,17 @@
     font-size: 14px;
     margin: 0;
     margin-bottom: 10px;
+    
    
   }
   .animal-card-info p{
     margin: 0;
+    height: fit-content;
+    font-family:"Raleway", sans-serif;
+    font-weight: 400;
+    flex-wrap: nowrap;
+    border: 1px solid #D49961;
+    padding: 3px;
   }
   .animal-card-content{
     border-radius: 12px;
@@ -29,6 +37,7 @@
 
   .animal-card-name{
     margin: 0;
+    margin-bottom: 5px;
     color:#D49961;
     margin-top: 5px;
   }
@@ -37,14 +46,20 @@
   .animal-card-details{
     font-size: 14px;
   }
+  .animal-card-details p{
+    font-size: 14px;
+    padding: 4px;
+  }
   .animal-card-details-title{
     color:#dc9554;
     margin: 0;
     font-weight: bold;
   }
   .animal-card-details-subtitle{
-    color:#b19175;
+    color:#181716;
     margin: 0;
+    font-family:"Raleway", sans-serif;
+    font-weight: 400;
   }
   .animal-card-personality{
     display: flex;

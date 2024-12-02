@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './styles.css';
 
 interface Testimonial {
@@ -8,64 +7,38 @@ interface Testimonial {
 }
 
 const Testimonials: React.FC = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
 
   const testimonials: Testimonial[] = [
     {
-      title: 'Educação',
-      text: 'Tudo o que contribui para o desenvolvimento das pessoas, é tudo que cria ou aperfeiçoa habilidades.',
-      
+      title: 'Adoção',
+      text: 'Encontrar um lar para um animalzinho nunca foi tão fácil e gratificante! Com essa plataforma, encontrei o companheiro que sempre sonhei. Saber que posso oferecer uma vida melhor para ele me enche de felicidade a cada dia.'
     },
     {
-      title: 'Tecnologia',
-      text: 'Nosso combustível. Temos paixão por tudo o que ela proporciona, estamos sempre buscando novas soluções disruptivas e tecnológicas que nos ajudem a romper barreiras para levar nossas soluções em educação para qualquer canto do mundo!',
-      
+      title: 'Conexões',
+      text: 'Essa plataforma fez toda a diferença na minha vida! Ela me conectou com o animalzinho perfeito e me deu a oportunidade de oferecer um novo começo. Ver o quanto ele se adaptou e é feliz ao meu lado é uma experiência indescritível!'
     },
     {
-      title: 'Transformar vidas',
-      text: 'Nosso principal objetivo. Acreditamos que educação amplia oportunidade, e a oportunidade...',
-      
+      title: 'Transforma vidas',
+      text: 'Essa plataforma não só ajudou a mudar a minha vida, mas também a vida do animal que agora faz parte da minha família. A sensação de fazer a diferença e dar uma nova chance a um serzinho que precisa de amor é indescritível. Estou tão feliz com a minha decisão!'
     },
     {
-      title: 'Transformar vidas',
-      text: 'Nosso principal objetivo. Acreditamos que educação amplia oportunidade, e a oportunidade...',
-      
+      title: 'Amei',
+      text: 'Eu nunca imaginei o impacto que a adoção de um animalzinho poderia ter em minha vida até encontrar essa plataforma. Ela não só me trouxe uma nova companhia, mas também me proporcionou um propósito maior. Transformar vidas, tanto a minha quanto a do meu novo amigo, é algo que eu jamais esquecerei!'
     },
   ];
 
-  const handleNextTestimonial = () => {
-    setActiveIndex((prevIndex:any) => {
-      const nextIndex = (prevIndex + 1) % testimonials.length;
-      return nextIndex;
-    });
-  };
-
-  const handlePrevTestimonial = () => {
-    setActiveIndex((prevIndex: any) => {
-      const newIndex = prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1;
-      return newIndex;
-    });
-  };
 
   return (
-    <div className="testimonials-container">
-      <h2 className="testimonials-content-title">Depoimentos 💙🎇🐾</h2>
-      <div className="testimonials-carousel">
-        <button className="testimonials-prev" onClick={handlePrevTestimonial}>
-          &lt;
-        </button>
+    <div className="testimonials-container" id='Depoimentos'>
+      <h2 className="testimonials-content-title">Depoimentos 💙</h2>
         <div className="testimonial-cards">
-          {testimonials.slice(activeIndex, activeIndex + 3).map((testimonial, index) => (
+          {testimonials.map((testimonial, index) => (
             <div key={index} className="testimonial-card">
               <h3 className="testimonial-title">{testimonial.title}</h3>
               <p className="testimonial-text">{testimonial.text}</p>
             </div>
           ))}
         </div>
-        <button className="testimonials-next" onClick={handleNextTestimonial}>
-          &gt;
-        </button>
-      </div>
     </div>
   );
 };

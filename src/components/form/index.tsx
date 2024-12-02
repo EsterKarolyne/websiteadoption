@@ -50,7 +50,7 @@ const AnimalForm: React.FC = () => {
   };
 
   return (
-    <div className="animal-form-content">
+    <div className="animal-form-content" id='cadastro'>
       <img className="animal-form-img" src="cat.jpg" alt="" />
       <form className="animal-form" onSubmit={handleSubmit}>
         <h2 className="animal-form-title">Cadastro de animais</h2>
@@ -67,7 +67,7 @@ const AnimalForm: React.FC = () => {
             />
           </div>
           <div>
-            <label htmlFor="email">Insira seu melhor e-mail:</label>
+            <label htmlFor="email">Contato:</label>
             <input
               type="email"
               id="email"

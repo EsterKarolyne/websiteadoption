@@ -5,7 +5,7 @@ const Footer: React.FC = () => {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-section">
-          <h3>SOBRE</h3>
+          <img className='logo-footer' src="/image.png" alt="logo" />
         </div>
         <div className="footer-section">
           <h3>Copyright © Todos os direitos reservados.</h3>

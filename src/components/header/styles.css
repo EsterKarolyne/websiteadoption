@@ -3,11 +3,15 @@ header {
     padding: 15px 0; /* Adjust padding as needed */
     text-align: center; /* Center align the navigation */
   }
-  
+  .logo{
+    width: 60px;
+    height: 60px;
+    margin-right: 5px;
+  }
   nav {
     display: flex;
     justify-content: space-around; /* Distribute links evenly */
-    width: 80%; /* Adjust width as needed */
+    width: 100%; /* Adjust width as needed */
     margin: 0 auto; /* Center the navigation */
   }
   
@@ -18,7 +22,9 @@ header {
     justify-content: center; /* Center align list items */
   }
   
-  li {
+  li, p{
+    display: flex;
+    align-items: center;
     margin: 0 15px; /* Adjust spacing between links */
     font-size: 1.1em; /* Adjust font size as needed */
     font-weight: bold; /* Make links bold */
@@ -28,6 +34,7 @@ header {
   li a {
     text-decoration: none; /* Remove underline from links */
     color: inherit; /* Inherit link color from the list item */
+    scroll-behavior: smooth;
   }
   
   li a:hover {

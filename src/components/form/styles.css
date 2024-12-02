@@ -14,7 +14,7 @@
     max-width: 500px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #ffffff9e;
+    background-color: #ffffffb0;
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     position: absolute;
@@ -22,13 +22,32 @@
   }
   
   .animal-form-title {
-    text-align: center;
-    margin-bottom: 20px;
+  font-family:"Raleway", sans-serif;
+  text-align: center;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  font-size: 40px;
+  background: url(https://www.shutterstock.com/shutterstock/photos/2128959116/display_1500/stock-vector-abstract-waving-particle-technology-background-design-abstract-wave-moving-dots-flow-particles-hi-2128959116.jpg);
+  background-size: 40%;
+  background-position: 50% 50%;
+  -webkit-background-clip: text;
+  color: rgba(0,0,0,0.08);
+  animation: zoomout 5s ease-in-out 500ms forwards infinite alternate;
+  }
+
+  @keyframes zoomout {
+    from {
+      background-size: 40%;
+    }
+    to {
+      background-size: 10%;
+    }
   }
 .animal-form h4{
   margin: 0;
   margin-top: 10px;
-  font-weight: 500;
+  font-weight: 400;
+  font-family:"Raleway", sans-serif;
 }
   .animal-form-group label {
     display: block;
@@ -47,9 +66,10 @@
     width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
-    border-radius: 4px;
+    border-radius: 8px;
     box-sizing: border-box;
-    height: 30px;
+    height: 35px;
+    
   }
 
   .animal-form-group textarea {
@@ -74,6 +94,7 @@
     font-size: 1em;
     transition: background-color 0.3s ease;
     margin-top: 10px;
+    font-family:"Raleway", sans-serif;
   }
   
   .animal-form-button:hover {

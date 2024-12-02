@@ -1,3 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+html{
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
 body {
   margin: 0;
   font-family:"Raleway", sans-serif;
@@ -5,7 +11,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: #f0f0f0;
   color: #222;
- 
 }
 
 .cards-container{
