@@ -18,7 +18,7 @@ function App() {
         breed="Viralata"
         gender="Fêmea"
         size="pequeno"
-        imageUrl="card.jpg" 
+        imagem="card.jpg" 
         description="Inspiring others to do their best work."
         superpower="Asking why"
         responsible="Prioritizing"
@@ -30,8 +30,7 @@ function App() {
         breed="Viralata"
         gender="Fêmea"
         size="pequeno"
-        
-        imageUrl="card.jpg" 
+        imagem="card.jpg" 
         description="Inspiring others to do their best work."
         superpower="Asking why"
         responsible="Prioritizing"
@@ -46,7 +45,7 @@ function App() {
         gender="Fêmea"
         size="pequeno"
        
-        imageUrl="card.jpg" 
+        imagem="card.jpg" 
         description="Inspiring others to do their best work."
         superpower="Asking why"
         responsible="Prioritizing"

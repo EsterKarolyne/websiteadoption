@@ -6,6 +6,11 @@
     justify-content: center;
     margin: 0 auto;
     height: 100%;
+    background: url('/public/cat.jpg');
+    padding: 30px;
+    background-size: cover;
+    background-position: bottom;
+    background-repeat: no-repeat;
 }
 .animal-form {
   font-family:"Raleway", sans-serif;
@@ -17,8 +22,6 @@
     background-color: #ffffffb0;
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    position: absolute;
-    top: 30px;
   }
   
   .animal-form-title {
@@ -127,3 +130,8 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
+.photo-animal, .photo-form{
+  margin-top: 10px;
+  max-width: 150px;
+  max-height: 150px;
+}

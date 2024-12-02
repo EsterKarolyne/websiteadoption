@@ -5,6 +5,7 @@
     background-position: right;
     height: 350px;
     max-height: 430px;
+    overflow: hidden;
   }
   .testimonial-title{
     font-family:"Raleway", sans-serif;

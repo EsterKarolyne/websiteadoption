@@ -1,7 +1,7 @@
 header {
-    background-color: #f0f0f0; /* Example background color */
-    padding: 15px 0; /* Adjust padding as needed */
-    text-align: center; /* Center align the navigation */
+    background-color: #f0f0f0; 
+    padding: 15px 0; 
+    text-align: center; 
   }
   .logo{
     width: 60px;
@@ -10,33 +10,51 @@ header {
   }
   nav {
     display: flex;
-    justify-content: space-around; /* Distribute links evenly */
-    width: 100%; /* Adjust width as needed */
-    margin: 0 auto; /* Center the navigation */
+    justify-content: space-around;
+    width: 100%; 
+    margin: 0 auto; 
   }
   
   ul {
-    list-style: none; /* Remove list bullet points */
-    padding: 0; /* Remove list padding */
-    display: flex; /* Arrange list items in a row */
-    justify-content: center; /* Center align list items */
+    list-style: none;
+    padding: 0; 
+    display: flex; 
+    justify-content: center; 
   }
   
   li, p{
     display: flex;
     align-items: center;
-    margin: 0 15px; /* Adjust spacing between links */
-    font-size: 1.1em; /* Adjust font size as needed */
-    font-weight: bold; /* Make links bold */
-    color: #333; /* Example link color */
+    margin: 0 15px;
+    font-size: 1.1em; 
+    font-weight: bold; 
+    color: #333; 
   }
   
   li a {
-    text-decoration: none; /* Remove underline from links */
-    color: inherit; /* Inherit link color from the list item */
+    text-decoration: none; 
+    color: inherit; 
     scroll-behavior: smooth;
   }
   
   li a:hover {
-    color: #222; /* Example hover color */
+    color: #222; 
+  }
+
+  @media (max-width: 600px) {
+    nav {
+      flex-direction: column; 
+    }
+
+    ul{
+      gap: 10px;
+      margin: 5px;
+    }
+  
+    li {
+      margin: 10px 0; 
+      font-size: 12px;
+      
+    }
+    
   }

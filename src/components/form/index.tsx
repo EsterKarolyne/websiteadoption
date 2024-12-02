@@ -12,12 +12,12 @@ interface AnimalFormData {
   nome: string;
   raca: string;
   porte: string;
-  sexo: string
-
-  // Add more fields as needed (e.g., breed, age, description, etc.)
+  sexo: string;
+  imagem: string;
 }
 
 const AnimalForm: React.FC = () => {
+  const [image, setImage] = useState('');
   const [formData, setFormData] = useState<AnimalFormData>({
     name: '',
     email: '',
@@ -31,8 +31,7 @@ const AnimalForm: React.FC = () => {
     raca: '',
     porte: '',
     sexo: '',
-
-    // Initialize other fields
+    imagem: ''
   });
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -45,13 +44,19 @@ const AnimalForm: React.FC = () => {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    // Handle form submission logic here (e.g., send data to a server)
     console.log('Form submitted:', formData);
   };
+  
+
+  const onImageChange = (event:any) => {
+    if (event.target.files && event.target.files[0]) {
+      setImage(URL.createObjectURL(event.target.files[0]));
+    }
+  }
 
   return (
     <div className="animal-form-content" id='cadastro'>
-      <img className="animal-form-img" src="cat.jpg" alt="" />
+      
       <form className="animal-form" onSubmit={handleSubmit}>
         <h2 className="animal-form-title">Cadastro de animais</h2>
         
@@ -129,6 +134,12 @@ const AnimalForm: React.FC = () => {
   
         <h4 className='animal-form-group'>Características do animal:</h4>
         <div className="animal-form-group animal-form-data">
+          <div>
+          <div className='photo-animal'>
+          <input type="file" onChange={onImageChange} className="filetype" />
+          <img  className='photo-form' alt="preview" src={image} />
+      </div>
+          </div>
           <div>
             <label htmlFor="nome">Nome:</label>
             <input

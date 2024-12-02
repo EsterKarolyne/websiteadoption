@@ -5,12 +5,12 @@ interface AnimalCardProps {
   breed: string;
   gender: string;
   size: string;
-  imageUrl: string;
   description: string;
   superpower: string;
   responsible: string;
   details: string;
   contact: string;
+  imagem: string;
  
 }
 
@@ -19,9 +19,7 @@ const AnimalCard: React.FC<AnimalCardProps> = ({
   breed,
   gender,
   size,
-  imageUrl,
-  description,
-  superpower,
+  imagem,
   responsible,
   details,
   contact,
@@ -30,7 +28,7 @@ const AnimalCard: React.FC<AnimalCardProps> = ({
     <div className="animal-card">
       
       <div className="animal-card-content">
-      <img src={imageUrl} alt={name} className="animal-card-image" />
+      <img src={imagem} alt={name} className="animal-card-image" />
         <h2 className="animal-card-name">{name}</h2>
         <div className="animal-card-info">
           <p>{breed}</p>

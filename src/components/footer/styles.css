@@ -7,7 +7,9 @@
   .footer-container {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     margin: 0 auto;
+    gap: 10px;
   }
   
   .footer-section {
