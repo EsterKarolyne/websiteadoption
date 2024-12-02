@@ -6,18 +6,9 @@ const Footer: React.FC = () => {
       <div className="footer-container">
         <div className="footer-section">
           <h3>SOBRE</h3>
-          <ul>
-            <li>Conheça o UOL EdTech</li>
-            <li>Política de Privacidade</li>
-          </ul>
         </div>
         <div className="footer-section">
-          <h3>SOLUÇÕES</h3>
-          <ul>
-            <li>Plataforma LXM</li>
-            <li>Sapiência 360</li>
-            <li>Soluções On Demand</li>
-          </ul>
+          <h3>Copyright © Todos os direitos reservados.</h3>
         </div>
       </div>
     </footer>

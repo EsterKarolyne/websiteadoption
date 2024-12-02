@@ -10,10 +10,9 @@ function App() {
     <div className="App">
        <Header /> 
         <Banner />
-        <h2>Ache um amigo! </h2>
-        <span>animais disponíveis para adoção</span>
+        <h2 className="title">Ache um amigo!</h2>
+        <span className="subtitle">animais disponíveis para adoção</span>
         <div className="cards-container">
-          
         <AnimalCard
         name="Micah Sivitz"
         breed="Viralata"

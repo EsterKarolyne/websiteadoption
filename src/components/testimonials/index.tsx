@@ -49,7 +49,7 @@ const Testimonials: React.FC = () => {
 
   return (
     <div className="testimonials-container">
-      <h2 className="testimonials-title">Depoimentos</h2>
+      <h2 className="testimonials-content-title">Depoimentos 💙🎇🐾</h2>
       <div className="testimonials-carousel">
         <button className="testimonials-prev" onClick={handlePrevTestimonial}>
           &lt;
