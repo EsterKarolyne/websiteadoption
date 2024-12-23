@@ -1,0 +1,22 @@
+{
+    "db-animal": {
+        "animalId1": {
+          "nomeResponsavel": "Nome do Responsável",
+          "contatoResponsavel": "Telefone ou Email",
+          "endereco": {
+            "rua": "Nome da Rua",
+            "numero": "Número da Casa",
+            "bairro": "Nome do Bairro",
+            "cidade": "Nome da Cidade",
+            "estado": "Sigla do Estado"
+          },
+          "foto": "URL da Foto do Animal",
+          "nome": "Nome do Animal",
+          "porte": "Pequeno, Médio, Grande",
+          "raca": "Raça do Animal",
+          "sexo": "Macho, Fêmea",
+          "detalhes": "Detalhes sobre o animal"
+        }
+    }
+  }
+  
