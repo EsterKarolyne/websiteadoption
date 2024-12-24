@@ -22,12 +22,11 @@
     font-weight: 400;
   }
   .testimonial-cards{
-    padding: 20px;
+    padding: 11px;
     display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
     margin: 0 auto;
-    animation: slideLeftToRight 20s linear infinite alternate;
   }
   .testimonial-card {
     background: #ffffff87;
@@ -39,6 +38,8 @@
     backdrop-filter: blur(10px);
     min-width: 400px;
     flex-shrink: 0;
+    animation: slideLeftToRight 7s linear infinite alternate;
+    
 
   }
   .testimonials-content-title{

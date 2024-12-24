@@ -1,198 +1,209 @@
 import React, { useState } from 'react';
 import './styles.css';
-interface AnimalFormData {
-  message: string | number | readonly string[] | undefined;
-  name: string;
-  email: string;
-  city: string;
-  Bairro: string;
-  Rua: string;
-  Numero: string;
-  referencia: string;
-  nome: string;
-  raca: string;
-  porte: string;
-  sexo: string;
-  imagem: string;
-}
+import { getDatabase, push, ref, set } from 'firebase/database';
+import app from '../../config/firebase';
 
 const AnimalForm: React.FC = () => {
-  const [image, setImage] = useState('');
-  const [formData, setFormData] = useState<AnimalFormData>({
-    name: '',
-    email: '',
+  const [image, setImage] = useState<string>('');
+  const [formData, setFormData] = useState({
+    nomeResponsavel: '',
+    contatoResponsavel: '',
     message: '',
-    city: '',
-    Bairro: '',
-    Rua: '',
-    Numero: '',
-    referencia: '',
-    nome: '',
-    raca: '',
-    porte: '',
+    endereco: {
+      bairro: '',
+      cidade: '',
+      estado: '',
+      numero: '',
+      rua: '',
+      referencia: '',
+    },
+    nomeAnimal: '',
     sexo: '',
-    imagem: ''
   });
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [event.target.name]: event.target.value,
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = event.target;
+    if (name in formData.endereco) {
+      setFormData((prevData) => ({
+        ...prevData,
+        endereco: {
+          ...prevData.endereco,
+          [name]: value,
+        },
+      }));
+    } else {
+      setFormData((prevData) => ({
+        ...prevData,
+        [name]: value,
+      }));
+    }
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    try {
+      await saveData(formData);
+      alert("Dados salvos com sucesso");
+    } catch (error) {
+      alert("Erro ao salvar os dados");
+      console.error(error);
+    }
+  };
+
+  const saveData = async (data: any) => {
+    const db = getDatabase(app);
+    const newDocRef = push(ref(db, "db-animal"));
+    await set(newDocRef, {
+      nomeResponsavel: data.nomeResponsavel,
+      contatoResponsavel: data.contatoResponsavel,
+      message: data.message,
+      endereco: data.endereco,
+      foto: image,
+      sexo: data.sexo,
+      nomeAnimal: data.nomeAnimal,
     });
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    console.log('Form submitted:', formData);
-  };
-  
-
-  const onImageChange = (event:any) => {
+  const onImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
-      setImage(URL.createObjectURL(event.target.files[0]));
+      const file = event.target.files[0];
+      const imageUrl = URL.createObjectURL(file); 
+      setImage(imageUrl);
     }
-  }
+  };
 
   return (
-    <div className="animal-form-content" id='cadastro'>
-      
+    <div className="animal-form-content" id="cadastro">
       <form className="animal-form" onSubmit={handleSubmit}>
-        <h2 className="animal-form-title">Cadastro de animais</h2>
+        <h2 className="animal-form-title">Cadastro de Animais</h2>
         
         <div className="animal-form-group animal-tutor-form">
           <div>
-            <label htmlFor="name">Insira seu nome:</label>
+            <label htmlFor="nomeResponsavel">Insira seu nome:</label>
             <input
               type="text"
-              id="name"
-              name="name"
-              value={formData.name}
+              id="nomeResponsavel"
+              name="nomeResponsavel"
+              value={formData.nomeResponsavel}
               onChange={handleChange}
+              required
             />
           </div>
           <div>
-            <label htmlFor="email">Contato:</label>
+            <label htmlFor="contatoResponsavel">Contato:</label>
             <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
+              type="tel"
+              id="contatoResponsavel"
+              name="contatoResponsavel"
+              value={formData.contatoResponsavel}
               onChange={handleChange}
+              required
             />
           </div>
         </div>
-  
-        <h4>Endereço no qual o animal foi visto:</h4>
+
+        <h4>Endereço onde o animal foi visto:</h4>
         <div className="animal-form-group endereco">
           <div>
-            <label htmlFor="city">Cidade:</label>
+            <label htmlFor="cidade">Cidade:</label>
             <input
-              id="city"
-              name="city"
-              value={formData.city}
+              id="cidade"
+              name="cidade"
+              value={formData.endereco.cidade}
               onChange={handleChange}
+              required
             />
           </div>
           <div>
-            <label htmlFor="Bairro">Bairro:</label>
+            <label htmlFor="bairro">Bairro:</label>
             <input
-              id="Bairro"
-              name="Bairro"
-              value={formData.Bairro}
+              id="bairro"
+              name="bairro"
+              value={formData.endereco.bairro}
               onChange={handleChange}
+              required
             />
           </div>
           <div>
-            <label htmlFor="Rua">Rua:</label>
+            <label htmlFor="rua">Rua:</label>
             <input
-              id="Rua"
-              name="Rua"
-              value={formData.Rua}
+              id="rua"
+              name="rua"
+              value={formData.endereco.rua}
               onChange={handleChange}
+              required
             />
           </div>
           <div>
-            <label htmlFor="Numero">Número:</label>
+            <label htmlFor="numero">Número:</label>
             <input
-              id="Numero"
-              name="Numero"
-              value={formData.Numero}
+              id="numero"
+              name="numero"
+              value={formData.endereco.numero}
               onChange={handleChange}
+              required
             />
           </div>
         </div>
+        
         <div className="animal-form-group">
           <label htmlFor="referencia">Referência:</label>
           <input
             id="referencia"
             name="referencia"
-            value={formData.referencia}
+            value={formData.endereco.referencia}
             onChange={handleChange}
           />
         </div>
-  
-        <h4 className='animal-form-group'>Características do animal:</h4>
+
+        <h4 className="animal-form-group">Características do Animal:</h4>
         <div className="animal-form-group animal-form-data">
-          <div>
-          <div className='photo-animal'>
-          <input type="file" onChange={onImageChange} className="filetype" />
-          <img  className='photo-form' alt="preview" src={image} />
-      </div>
+          <div className="photo-animal">
+            <input type="file" onChange={onImageChange} className="filetype" />
+            <img className="photo-form" alt="preview" src={image} />
           </div>
           <div>
-            <label htmlFor="nome">Nome:</label>
+            <label htmlFor="nomeAnimal">Nome do Animal:</label>
             <input
               type="text"
-              id="nome"
-              name="nome"
-              value={formData.nome}
+              id="nomeAnimal"
+              name="nomeAnimal"
+              value={formData.nomeAnimal}
               onChange={handleChange}
             />
           </div>
-          <div>
-            <label htmlFor="raca">Raça:</label>
+          <div className="animal-sexo">
+            <label>Macho</label>
             <input
-              type="text"
-              id="raca"
-              name="raca"
-              value={formData.raca}
-              onChange={handleChange}
-            />
-          </div>
-          <div>
-            <label htmlFor="porte">Porte:</label>
-            <input
-              type="text"
-              id="porte"
-              name="porte"
-              value={formData.porte}
-              onChange={handleChange}
-            />
-          </div>
-          <div>
-            <label htmlFor="sexo">Sexo:</label>
-            <input
-              type="text"
-              id="sexo"
+              type="radio"
+              id="sexo-macho"
               name="sexo"
-              value={formData.sexo}
+              value="Macho"
+              onChange={handleChange}
+            />
+            <label>Fêmea</label>
+            <input
+              type="radio"
+              id="sexo-femea"
+              name="sexo"
+              value="Fêmea"
               onChange={handleChange}
             />
           </div>
         </div>
-  
-       
+
         <div className="animal-form-group">
           <label htmlFor="message">Detalhe sobre a situação:</label>
           <textarea
             id="message"
             name="message"
             value={formData.message}
-            onChange={()=>handleChange}
+            onChange={handleChange}
+            placeholder="Descreva a situação, raça, porte, temperamento..."
+            required
           />
         </div>
-  
+
         <button type="submit" className="animal-form-button">Cadastrar</button>
       </form>
     </div>

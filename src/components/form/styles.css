@@ -71,8 +71,11 @@
     border: 1px solid #ccc;
     border-radius: 8px;
     box-sizing: border-box;
-    height: 35px;
+    height: 30px;
     
+  }
+  .animal-form-group input[type="radio"]{
+    height:15px;
   }
 
   .animal-form-group textarea {
@@ -134,4 +137,12 @@
   margin-top: 10px;
   max-width: 150px;
   max-height: 150px;
+}
+.animal-sexo{
+  display: flex;
+  align-items: center;
+}
+.animal-porte{
+  display: flex;
+  align-items: center;
 }
