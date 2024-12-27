@@ -1,7 +1,7 @@
 {
     "db-animal": {
         "animalId1": {
-         "nomeResponsavel": "Nome do Responsável",
+         "nome_responsavel": "Nome do Responsável",
           "endereco": {
               "bairro": "Bairro",
               "cidade": "Cidade",
@@ -11,9 +11,9 @@
           },
           "foto": "URL da imagem do animal",
           "sexo": "Fêmea",
-          "nomeAnimal": "Luna",
+          "nome_animal": "Luna",
           "message": "loremmmm loremmmmmm",
-          "contatoResponsavel": "Contato do responsável"
+          "contato_responsavel": "Contato do responsável"
         }
     }
   }

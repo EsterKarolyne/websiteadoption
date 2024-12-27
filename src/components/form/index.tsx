@@ -1,76 +1,74 @@
 import React, { useState } from 'react';
 import './styles.css';
-import { getDatabase, push, ref, set } from 'firebase/database';
-import app from '../../config/firebase';
 
 const AnimalForm: React.FC = () => {
-  const [image, setImage] = useState<string>('');
   const [formData, setFormData] = useState({
-    nomeResponsavel: '',
-    contatoResponsavel: '',
+    nome_responsavel: '',
+    contato_responsavel: '',
     message: '',
-    endereco: {
-      bairro: '',
-      cidade: '',
-      estado: '',
-      numero: '',
-      rua: '',
-      referencia: '',
-    },
-    nomeAnimal: '',
+    bairro: '',
+    cidade: '',
+    estado: '',
+    numero: '',
+    rua: '',
+    referencia: '',
+    nome_animal: '',
     sexo: '',
   });
 
+  const [image, setImage] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | undefined>(undefined);
+
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
-    if (name in formData.endereco) {
-      setFormData((prevData) => ({
-        ...prevData,
-        endereco: {
-          ...prevData.endereco,
-          [name]: value,
-        },
-      }));
-    } else {
-      setFormData((prevData) => ({
-        ...prevData,
-        [name]: value,
-      }));
-    }
-  };
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    try {
-      await saveData(formData);
-      alert("Dados salvos com sucesso");
-    } catch (error) {
-      alert("Erro ao salvar os dados");
-      console.error(error);
-    }
-  };
-
-  const saveData = async (data: any) => {
-    const db = getDatabase(app);
-    const newDocRef = push(ref(db, "db-animal"));
-    await set(newDocRef, {
-      nomeResponsavel: data.nomeResponsavel,
-      contatoResponsavel: data.contatoResponsavel,
-      message: data.message,
-      endereco: data.endereco,
-      foto: image,
-      sexo: data.sexo,
-      nomeAnimal: data.nomeAnimal,
-    });
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
   };
 
   const onImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files && event.target.files[0]) {
-      const file = event.target.files[0];
-      const imageUrl = URL.createObjectURL(file); 
-      setImage(imageUrl);
+    const file = event.target.files?.[0];
+    if (file) {
+      setImage(file);
+      setImagePreview(URL.createObjectURL(file));
+      console.log(file);
     }
   };
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    console.log('Form submitted', formData, image);
+
+    const formDataToSend = new FormData();
+
+    // Adiciona todos os campos do formulário ao FormData
+    (Object.keys(formData) as (keyof typeof formData)[]).forEach((key) => {
+        formDataToSend.append(key, formData[key]);
+    });
+
+    // Adiciona a imagem ao FormData
+    if (image) {
+        formDataToSend.append('image', image); // O nome deve ser o mesmo que você está usando no multer
+    }
+
+    try {
+        const response = await fetch('http://localhost:3000/api/animais', {
+            method: 'POST',
+            body: formDataToSend, // Envia o FormData
+            // Não defina 'Content-Type' ao usar FormData
+        });
+
+        if (response.ok) {
+            const result = await response.json(); // Processa a resposta como JSON
+            console.log('Form submitted successfully', result);
+        } else {
+            const errorText = await response.text(); // Pega o texto do erro
+            console.error('Error submitting form:', errorText);
+        }
+    } catch (error) {
+        console.error('Error submitting form', error);
+    }
+};
 
   return (
     <div className="animal-form-content" id="cadastro">
@@ -79,23 +77,23 @@ const AnimalForm: React.FC = () => {
         
         <div className="animal-form-group animal-tutor-form">
           <div>
-            <label htmlFor="nomeResponsavel">Insira seu nome:</label>
+            <label htmlFor="nome_responsavel">Insira seu nome:</label>
             <input
               type="text"
-              id="nomeResponsavel"
-              name="nomeResponsavel"
-              value={formData.nomeResponsavel}
+              id="nome_responsavel"
+              name="nome_responsavel"
+              value={formData.nome_responsavel}
               onChange={handleChange}
               required
             />
           </div>
           <div>
-            <label htmlFor="contatoResponsavel">Contato:</label>
+            <label htmlFor="contato_responsavel">Contato:</label>
             <input
               type="tel"
-              id="contatoResponsavel"
-              name="contatoResponsavel"
-              value={formData.contatoResponsavel}
+              id="contato_responsavel"
+              name="contato_responsavel"
+              value={formData.contato_responsavel}
               onChange={handleChange}
               required
             />
@@ -109,7 +107,7 @@ const AnimalForm: React.FC = () => {
             <input
               id="cidade"
               name="cidade"
-              value={formData.endereco.cidade}
+              value={formData.cidade}
               onChange={handleChange}
               required
             />
@@ -119,7 +117,7 @@ const AnimalForm: React.FC = () => {
             <input
               id="bairro"
               name="bairro"
-              value={formData.endereco.bairro}
+              value={formData.bairro}
               onChange={handleChange}
               required
             />
@@ -129,7 +127,7 @@ const AnimalForm: React.FC = () => {
             <input
               id="rua"
               name="rua"
-              value={formData.endereco.rua}
+              value={formData.rua}
               onChange={handleChange}
               required
             />
@@ -139,7 +137,7 @@ const AnimalForm: React.FC = () => {
             <input
               id="numero"
               name="numero"
-              value={formData.endereco.numero}
+              value={formData.numero}
               onChange={handleChange}
               required
             />
@@ -151,7 +149,7 @@ const AnimalForm: React.FC = () => {
           <input
             id="referencia"
             name="referencia"
-            value={formData.endereco.referencia}
+            value={formData.referencia}
             onChange={handleChange}
           />
         </div>
@@ -159,16 +157,16 @@ const AnimalForm: React.FC = () => {
         <h4 className="animal-form-group">Características do Animal:</h4>
         <div className="animal-form-group animal-form-data">
           <div className="photo-animal">
-            <input type="file" onChange={onImageChange} className="filetype" />
-            <img className="photo-form" alt="preview" src={image} />
+          <input type="file" id="fileInput" onChange={onImageChange} className="filetype" />
+          {imagePreview && <img className="photo-form" alt="preview" src={imagePreview} />}
           </div>
           <div>
-            <label htmlFor="nomeAnimal">Nome do Animal:</label>
+            <label htmlFor="nome_animal">Nome do Animal:</label>
             <input
               type="text"
-              id="nomeAnimal"
-              name="nomeAnimal"
-              value={formData.nomeAnimal}
+              id="nome_animal"
+              name="nome_animal"
+              value={formData.nome_animal}
               onChange={handleChange}
             />
           </div>

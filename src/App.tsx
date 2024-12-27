@@ -5,17 +5,14 @@ import AnimalCard from './components/card';
 import Testimonials from './components/testimonials';
 import AnimalForm from './components/form';
 import Footer from './components/footer';
-import app from './config/firebase';
-import { getDatabase, ref, get } from "firebase/database";
-
 interface IAnimal {
-  nomeResponsavel: string;
+  nome_responsavel: string;
   endereco?: IEndereco;
   foto: string;
   sexo: string;
-  nomeAnimal: string;
+  nome_animal: string;
   message: string;
-  contatoResponsavel: string;
+  contato_responsavel: string;
 }
 interface IEndereco {
   referencia: any;
@@ -30,20 +27,21 @@ const App: React.FC = () => {
   const [animalArray, setAnimalArray] = useState<IAnimal[]>([]);
 
   const fetchData = async () => {
-    const db = getDatabase(app);
-    const dbRef = ref(db, "db-animal");
-    const snapshot = await get(dbRef);
-    if (snapshot.exists()) {
-      setAnimalArray(Object.values(snapshot.val()));
-    } else {
-      alert("Erro ao buscar dados.");
-    }
+    const response = await fetch('http://localhost:3000/api/animais', {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    });
+    const data = await response.json();
+    console.log(data)
+    setAnimalArray(data);
   };
 
   useEffect(() => { 
     fetchData();
   }, []);
-  console.log(animalArray)
+
   return (
     <div className="App">
       <Header /> 
@@ -54,13 +52,13 @@ const App: React.FC = () => {
         {animalArray.map((animal, index) => (
           <AnimalCard
           key={index}
-          name={animal.nomeAnimal}
+          name={animal.nome_animal}
           gender={animal.sexo}
-          imagem={animal.foto}
+          imagem={"https://drive.google.com/uc?id=1X_P-DVk8zlP_LWHcGfyKd7Qdz0stNzLM"}
           message={animal.message}
           address={animal.endereco ? `${animal.endereco.rua}, ${animal.endereco.numero}, ${animal.endereco.bairro}, ${animal.endereco.cidade} - ${animal.endereco.estado} - ${animal.endereco.referencia}` : 'Endereço não disponível'}
-          responsible={animal.nomeResponsavel}
-          contact={animal.contatoResponsavel}
+          responsible={animal.nome_responsavel}
+          contact={animal.contato_responsavel}
           />
         ))}
       </div>
