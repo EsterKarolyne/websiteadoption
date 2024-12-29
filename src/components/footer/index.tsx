@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
           <img className='logo-footer' src="/image.png" alt="logo" />
         </div>
         <div className="footer-section">
-          <h3>Copyright © Todos os direitos reservados.</h3>
+          <h3>Mande seu depoimento | contato: (21) 97966-4820 | Copyright © Todos os direitos reservados.</h3>
         </div>
       </div>
     </footer>

@@ -23,8 +23,8 @@ const AnimalCard: React.FC<AnimalCardProps> = ({
   return (
     <div className="animal-card">
       <div className="animal-card-content">
-      <img src={imagem} alt={`Imagem de ${name}`} className="animal-card-image" />
-        <h2 className="animal-card-name">{name}</h2> {/* Nome do animal */}
+      <iframe className="animal-card-image" src={imagem} style={{ border: 0 }} title={`Imagem de animal`}></iframe>
+        <h2 className="animal-card-name">{name}</h2>
         <div className="animal-card-info">
           <p>{gender}</p>
         </div>

@@ -5,7 +5,6 @@
           "endereco": {
               "bairro": "Bairro",
               "cidade": "Cidade",
-              "estado": "Estado",
               "numero": "Número",
               "rua": "Rua"
           },
