@@ -11,7 +11,7 @@ const AnimalForm: React.FC = () => {
     numero: '',
     rua: '',
     nome_animal: '',
-    sexo: '',
+    sexo_animal_check: '',
   });
 
   const [image, setImage] = useState<File | null>(null);
@@ -50,7 +50,8 @@ const AnimalForm: React.FC = () => {
     }
 
     try {
-        const response = await fetch('http://localhost:3000/api/animais', {
+      const apiUrl = process.env.REACT_APP_API_URL;
+        const response = await fetch(`${apiUrl}`, {
             method: 'POST',
             body: formDataToSend, 
         });
@@ -66,7 +67,6 @@ const AnimalForm: React.FC = () => {
         console.error('Error submitting form', error);
     }
     setTimeout(() => {
-      // Resetando os dados do formulário
       setFormData({
         nome_responsavel: '',
         contato_responsavel: '',
@@ -76,7 +76,7 @@ const AnimalForm: React.FC = () => {
         numero: '',
         nome_animal: '',
         message: '',
-        sexo: ''
+        sexo_animal_check: ''
       });
       setIsSubmitted(false);
     }, 1000); 

@@ -13,23 +13,28 @@ interface IAnimal {
   numero: string;
   rua: string;
   foto: string;
-  sexo: string;
+  sexo_animal_check: string;
   nome_animal: string;
   message: string;
   contato_responsavel: string;
 }
 const App: React.FC = () => {
   const [animalArray, setAnimalArray] = useState<IAnimal[]>([]);
-
+  
   const fetchData = async () => {
-    const response = await fetch('http://localhost:3000/api/animais', {
+    const apiUrl = process.env.REACT_APP_API_URL;
+    if (!apiUrl) {
+      console.error('API_URL is not defined');
+      return;
+    }
+    const response = await fetch(`${apiUrl}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
       }
     });
     const data = await response.json();
-    setAnimalArray(data);
+    setAnimalArray(data.rows);
   };
 
   useEffect(() => { 
@@ -52,7 +57,7 @@ const App: React.FC = () => {
           <AnimalCard
           key={index}
           name={animal.nome_animal}
-          gender={animal.sexo}
+          gender={animal.sexo_animal_check}
           imagem={getGoogleDriveImageUrl(animal.foto)}
           message={animal.message}
           address={`${animal.rua}, ${animal.numero}, ${animal.bairro}, ${animal.cidade}`}

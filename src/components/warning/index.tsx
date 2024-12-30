@@ -2,9 +2,6 @@ import React from 'react';
 import './styles.css';
 
 const Warning: React.FC = () => {
-    const handleClick = () => {
-        alert('Fique seguro!');
-    };
 
     return (
         <div className="card">

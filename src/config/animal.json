@@ -9,7 +9,7 @@
               "rua": "Rua"
           },
           "foto": "URL da imagem do animal",
-          "sexo": "Fêmea",
+          "sexo_animal_check": "Fêmea",
           "nome_animal": "Luna",
           "message": "loremmmm loremmmmmm",
           "contato_responsavel": "Contato do responsável"
