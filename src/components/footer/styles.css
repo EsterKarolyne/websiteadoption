@@ -31,3 +31,16 @@
   background: #ffff;
   border-radius: 10px;
 }
+
+@media screen and (max-width: 600px) {
+  .footer-container {
+    flex-direction: column;
+  }
+  
+  .footer-section {
+    text-align: center;
+  }
+  .footer-section h3{
+    font-size: 13px;
+  }
+}

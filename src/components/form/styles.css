@@ -136,7 +136,6 @@
 .photo-animal, .photo-form{
   margin-top: 10px;
   max-width: 150px;
-  max-height: 150px;
 }
 .animal-sexo{
   display: flex;
@@ -155,4 +154,19 @@
   color: green;
   margin-top: 10px;
   font-weight: bold;
+}
+
+@media (max-width:600px){
+ .animal-form-title{
+    font-size: 30px;
+ }
+  .animal-form-content{
+    padding: 10px;
+  }
+  .animal-form{
+    padding: 10px;
+  }
+  .animal-form-group label{
+    font-size: 12px;
+  }
 }

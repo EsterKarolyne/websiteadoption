@@ -63,3 +63,20 @@
       transform: translateX(0);
     }
   }
+
+  @media screen and (max-width: 600px) {
+    .testimonials-content-title{
+      font-size: 20px;
+    }
+    .testimonial-title{
+      font-size: 15px;
+    }
+    .testimonial-text{
+      font-size: 12px;
+    }
+
+    .testimonial-cards{
+      overflow: auto;
+    }
+    
+  }
