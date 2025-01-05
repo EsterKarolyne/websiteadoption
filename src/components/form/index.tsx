@@ -252,7 +252,7 @@ const handleInvalidTextarea = (event: React.FormEvent<HTMLTextAreaElement>) => {
           <input
             type="radio"
             id="sexo-macho"
-            name="sexo"
+            name="sexo_animal_check"
             value="Macho"
             onChange={handleChange}
             required
@@ -261,7 +261,7 @@ const handleInvalidTextarea = (event: React.FormEvent<HTMLTextAreaElement>) => {
           <input
             type="radio"
             id="sexo-femea"
-            name="sexo"
+            name="sexo_animal_check"
             value="Fêmea"
             onChange={handleChange}
             required
