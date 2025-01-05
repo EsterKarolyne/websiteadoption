@@ -78,6 +78,7 @@ const AnimalForm: React.FC = () => {
         message: '',
         sexo_animal_check: ''
       });
+      setImage(null);
       setIsSubmitted(false);
     }, 1000); 
 };
