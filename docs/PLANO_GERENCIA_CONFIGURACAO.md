@@ -21,7 +21,7 @@ O projeto é individual. A autora pede, avalia, desenvolve, confere e publica as
 | IC-04 | Parâmetros do site e lista de adotados | `src/config/` |
 | IC-05 | Testes automáticos | `src/App.test.tsx` |
 | IC-06 | Requisitos e este plano | `docs/` |
-| IC-07 | Histórico de versões | `CHANGELOG.md` |
+| IC-07 | Histórico de versões | Commits no GitHub |
 
 A API fica fora deste repositório e é tratada como dependência externa.
 
@@ -41,8 +41,8 @@ A API fica fora deste repositório e é tratada como dependência externa.
 2. Avaliar o impacto e decidir se entra na versão.
 3. Alterar o código.
 4. Conferir com `npm test`, `npm run build` e uso no celular.
-5. Fazer o commit com prefixo `feat`, `fix`, `docs` ou `test` e o código da SM.
-6. Atualizar o `CHANGELOG.md`, criar a tag e enviar ao GitHub.
+5. Fazer o commit com prefixo `feat`, `fix`, `docs` ou `test` e uma descrição curta da mudança.
+6. Atualizar a versão no `package.json`, criar a tag e enviar ao GitHub.
 
 | SM | Mudança | Motivo | Requisitos |
 |---|---|---|---|
@@ -86,4 +86,4 @@ Para desfazer uma versão, usar `git revert` no commit da mudança e publicar um
 
 ## 7. Auditoria
 
-Antes de criar a tag, conferir se cada SM tem commit, se o `CHANGELOG.md` e o `package.json` trazem a mesma versão e se os requisitos da seção 6 foram testados.
+Antes de criar a tag, conferir se cada mudança está em um commit, se a tag e o `package.json` trazem a mesma versão e se os requisitos da seção 6 foram testados.
