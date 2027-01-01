@@ -1,60 +1,74 @@
-header {
-    background-color: #f0f0f0; 
-    padding: 15px 0; 
-    text-align: center; 
-  }
-  .logo{
-    width: 60px;
-    height: 60px;
-    margin-right: 5px;
-  }
-  nav {
-    display: flex;
-    justify-content: space-around;
-    width: 100%; 
-    margin: 0 auto; 
-  }
-  
-  ul {
-    list-style: none;
-    padding: 0; 
-    display: flex; 
-    justify-content: center; 
-  }
-  
-  li, p{
-    display: flex;
-    align-items: center;
-    margin: 0 15px;
-    font-size: 1.1em; 
-    font-weight: bold; 
-    color: #333; 
-  }
-  
-  li a {
-    text-decoration: none; 
-    color: inherit; 
-    scroll-behavior: smooth;
-  }
-  
-  li a:hover {
-    color: #222; 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 8px 24px;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li a {
+  display: block;
+  padding: 11px 2px;
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav li a:hover {
+  border-bottom-color: var(--red);
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    position: static;
   }
 
-  @media (max-width: 600px) {
-    nav {
-      flex-direction: column; 
-    }
-
-    ul{
-      gap: 10px;
-      margin: 5px;
-    }
-  
-    li {
-      margin: 10px 0; 
-      font-size: 12px;
-      
-    }
-    
+  .site-nav {
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 12px 8px;
   }
+
+  .site-nav ul {
+    gap: 0 18px;
+  }
+}

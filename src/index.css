@@ -1,82 +1,167 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-html{
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&family=Raleway:wght@400..800&display=swap');
+
+:root {
+  --ink: #1c1c1c;
+  --muted: #55504b;
+  --paper: #f0f0f0;
+  --red: #c50000;
+  --red-dark: #960000;
+  --caramel: #d49961;
+  --caramel-dark: #8a4b12;
+  --green: #1b6e36;
+  --line: #d9d5d0;
+  --display: "Playfair Display", Georgia, serif;
+  --body: "Raleway", Arial, sans-serif;
+}
+
+html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
   overflow-x: hidden;
 }
+
 body {
   margin: 0;
-  font-family:"Raleway", sans-serif;
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f0f0f0;
-  color: #222;
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
-.cards-container{
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  flex-wrap: wrap;
-  padding: 30px;
-  max-width: 1300px;
-  align-items: center;
-  margin: 0 auto;
+p {
+  margin: 0;
 }
-.title{
-  font-size:40px; 
-  font-weight:700;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  width:fit-content;
-  text-align:center;
-  margin:30px auto;
-  white-space:nowrap;
-  padding-bottom:13px;
+
+/* Marca do site: um traço vermelho acima e outro abaixo do título. */
+.title {
   position: relative;
-  font-family:"Playfair Display", serif; 
-}
-.title:before {
-    background-color: #c50000;
-    content: '';
-    display: block;
-    height: 3px;
-    width: 75px;
-    margin-bottom: 5px;
-}
-.title:after {
-    background-color: #c50000;
-    content: '';
-    display: block;
-    position: absolute;
-  right:0; 
-  bottom:0;
-    height: 3px;
-    width: 75px;
-    margin-bottom: 0.25em;
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  box-sizing: border-box;
+  margin: 72px auto 0;
+  padding: 14px 4px 16px;
+  font-family: var(--display);
+  font-size: clamp(30px, 4.4vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
 }
 
+.title::before,
+.title::after {
+  content: '';
+  position: absolute;
+  width: 75px;
+  height: 4px;
+  background-color: var(--red);
+}
+
+.title::before {
+  top: 0;
+  left: 0;
+}
+
+.title::after {
+  right: 0;
+  bottom: 0;
+}
 
 .subtitle {
-  font-size: 20px;
-  margin-bottom: 20px;
-  color: #111111;
+  margin: 18px 20px 24px;
+  color: var(--muted);
+  font-size: 19px;
+  font-weight: 500;
   text-align: center;
-  display: block;
-  text-transform: uppercase;
-  letter-spacing:2px;
-  font-family:"Raleway", sans-serif; font-weight:500;
 }
 
-@media  (max-width: 768px) {
-  .cards-container{
-    padding: 10px;
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 10px 26px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-family: var(--body);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-red {
+  background-color: var(--red);
+  color: #fff;
+}
+
+.button-red:hover {
+  background-color: var(--red-dark);
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.list-message {
+  text-align: center;
+}
+
+.list-message p {
+  margin-top: 28px;
+}
+
+.list-message .button {
+  margin-top: 14px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 20px;
   }
-  .title{
-    font-size:30px; 
+
+  .title {
+    margin-top: 52px;
   }
+
   .subtitle {
-    font-size: 16px;
+    font-size: 17px;
   }
-  
+
+  .cards-container {
+    gap: 20px;
+    padding: 24px 16px 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

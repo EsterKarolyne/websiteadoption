@@ -1,45 +1,39 @@
 import React from 'react';
 import './styles.css';
+
+const steps = [
+  'Ache um animal que precisa de ajuda',
+  'Cadastre em nosso site',
+  'Mantenha contato com a pessoa interessada',
+  'Transforme vidas com a adoção',
+];
+
 const Banner: React.FC = () => {
   return (
-    <div className="banner">
-      <img className="banner-top-img" src="dogs.jpg" alt="Dogs looking out from a wall" />
-      <div className="overlay"></div> 
+    <section className="banner">
+      <img className="banner-top-img" src="dogs.jpg" alt="Quatro cachorros olhando por cima de um muro" />
+      <div className="overlay"></div>
       <div className="banner-content">
-        <h2 className="banner-title">#NOSSO PROPÓSITO</h2>
+        <p className="banner-title">#NossoPropósito</p>
         <h1 className="banner-heading">Transforme vidas</h1>
-        <div className="banner-actions">
-          <div>
-            <p>ACHE UM ANIMAL QUE PRECISA DE AJUDA</p>
-          </div>
-          <div className="arrow">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-
-          <div>
-            <p>CADASTRE EM NOSSO SITE</p>
-          </div>
-          <div className="arrow">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-          <div>
-            <p>MANTENHA CONTADO COM A PESSOA INTERESSADA</p>
-          </div>
-          <div className="arrow">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-          <div>
-            <p>TRASNFOME VIDAS COM A ADOÇÃO</p>
-          </div>
+        <div className="banner-buttons">
+          <a className="button button-red" href="#Adoção">Quero adotar</a>
+          <a className="button button-outline" href="#cadastro">Cadastrar um animal</a>
         </div>
+        <ol className="banner-steps">
+          {steps.map((step) => (
+            <li key={step}>
+              <span className="banner-step-text">{step}</span>
+              <span className="arrow" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
+    </section>
   );
 };
 

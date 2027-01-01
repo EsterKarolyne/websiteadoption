@@ -1,66 +1,134 @@
 .animal-card {
-    width: 380px;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.232);
-    padding: 10px;
-    
-  }
-  
-  .animal-card-image {
+  display: flex;
+  flex-direction: column;
+  width: 372px;
+  max-width: 100%;
+  border-radius: 6px 6px 14px 14px;
+  overflow: hidden;
+  background-color: #fff;
+  border: 1px solid var(--line);
+  box-sizing: border-box;
+}
+
+.animal-card-image {
+  display: block;
+  width: 100%;
+  height: 280px;
+  border: 0;
+  background-color: #ddd;
+}
+
+.animal-card-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #444;
+}
+
+.animal-card-adopted .animal-card-image {
+  filter: grayscale(1);
+}
+
+.animal-card-content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 30px 22px 18px;
+}
+
+.animal-card-status {
+  position: absolute;
+  top: -18px;
+  left: 22px;
+  padding: 5px 16px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.animal-card-status-disponivel {
+  background-color: var(--green);
+}
+
+.animal-card-status-adotado {
+  background-color: #4b4b4b;
+}
+
+.animal-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.animal-card-name {
+  min-width: 0;
+  margin: 0;
+  color: var(--caramel-dark);
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.animal-card-gender {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.animal-card-details {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.animal-card-message {
+  margin-top: 8px;
+}
+
+.animal-card-details dl {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+
+.animal-card-details dt {
+  color: var(--caramel-dark);
+  font-weight: 700;
+}
+
+.animal-card-details dd {
+  margin: 0 0 8px;
+}
+
+.animal-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.animal-card-button {
+  background-color: var(--green);
+  color: #fff;
+}
+
+.animal-card-button:hover {
+  background-color: #145429;
+}
+
+.animal-card-link {
+  padding: 11px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .animal-card {
     width: 100%;
-    height: 250px;
-    object-fit: cover;
   }
-
-  .animal-card-info{
-    display: flex;
-    gap: 10px;
-    font-size: 14px;
-    margin: 0;
-    margin-bottom: 10px;
-    
-   
-  }
-  .animal-card-info p{
-    margin: 0;
-    height: fit-content;
-    font-family:"Raleway", sans-serif;
-    font-weight: 400;
-    flex-wrap: nowrap;
-    border: 1px solid #D49961;
-    padding: 3px;
-  }
-  .animal-card-content{
-    border-radius: 12px;
-    background-color: #f0f0f0;
-    padding: 10px;
-  }
-
-  .animal-card-name{
-    margin: 0;
-    margin-bottom: 5px;
-    color:#D49961;
-    margin-top: 5px;
-  }
-
-
-  .animal-card-details{
-    font-size: 14px;
-  }
-  .animal-card-details p{
-    font-size: 14px;
-    padding: 4px;
-  }
-  .animal-card-details-title{
-    color:#dc9554;
-    margin: 0;
-    font-weight: bold;
-  }
-  .animal-card-details-subtitle{
-    color:#181716;
-    margin: 0;
-    font-family:"Raleway", sans-serif;
-    font-weight: 400;
-  }
-  .animal-card-personality{
-    display: flex;
-  }
+}

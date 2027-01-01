@@ -5,10 +5,13 @@ const Footer: React.FC = () => {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-section">
-          <img className='logo-footer' src="/image.png" alt="logo" />
+          <img className='logo-footer' src="/image.png" alt="Adote com um Clique" />
         </div>
         <div className="footer-section">
-          <h3>Mande seu depoimento | contato: (21) 97966-4820 | Copyright © Todos os direitos reservados.</h3>
+          <p>
+            Mande seu depoimento: <a href="https://wa.me/5521979664820">(21) 97966-4820</a>
+          </p>
+          <p>Copyright © Todos os direitos reservados.</p>
         </div>
       </div>
     </footer>

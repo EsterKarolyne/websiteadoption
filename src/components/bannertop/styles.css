@@ -1,124 +1,190 @@
 .banner {
-    background-color: #f0f0f0;
-    text-align: center;
-    position: relative;
-  }
+  position: relative;
+  display: flex;
+  min-height: 620px;
+  overflow: hidden;
+  background-color: #222;
+  color: #fff;
+  text-align: center;
+}
 
-  .banner-top-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    max-height: 530px;
-    color: rgba(0, 0, 0, 0.5) (or similar);
-background-blend-mode: multiply;
-display: block;
-  }
+.banner-top-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+}
 
-  .overlay {
-    position: absolute; 
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); 
-  }
-  
-  .banner-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: absolute;
-    top: 0;
-    
-  }
-  
-  .banner-title {
-    font-size: 20px;
-    color: #ffffff;
-    text-transform: uppercase;
-    font-family:"Raleway", sans-serif;
-  }
-  
-  .banner-heading {
-    font-size: 2.5em;
-    margin-bottom: 20px;
-    color: #ffffff;
-    font-weight: 400;
-  }
-  
-  .banner-actions {
-    display: flex;
-   
-    justify-content: space-around;
-    width: 100%;
-    margin-top: 20px;
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.84));
+}
 
-    p{
-        color: #ffffff;
-        font-weight: 400;
-    }
-  }
-  
-  .banner-actions div {
-    text-align: center;
-  }
-  
-  .arrow {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    transform: rotate(270deg);
+.banner-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 1240px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 130px 24px 40px;
+}
+
+.banner-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.banner-heading {
+  margin: 6px 0 26px;
+  font-family: var(--display);
+  font-size: clamp(46px, 7vw, 84px);
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+.banner-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.button-outline {
+  border-color: #fff;
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+.button-outline:hover {
+  background-color: #fff;
+  color: var(--ink);
+}
+
+.banner-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.banner-steps li {
+  position: relative;
+  padding: 0 30px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: -9px;
+  transform: translateY(-50%) rotate(270deg);
+}
+
+.banner-steps li:last-child .arrow {
+  display: none;
 }
 
 .arrow span {
-    display: block;
-    width:1vw;
-    height: 1vw;
-    border-bottom: 5px solid white;
-    border-right: 5px solid white;
-    transform: rotate(45deg);
-    margin: -10px;
-    animation: animate 2s infinite;
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: -4px;
+  border-right: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+  transform: rotate(45deg);
+  animation: animate 2s infinite;
 }
 
 .arrow span:nth-child(2) {
-    animation-delay: -0.2s;
+  animation-delay: -0.2s;
 }
 
 .arrow span:nth-child(3) {
-    animation-delay: -0.4s;
+  animation-delay: -0.4s;
 }
 
 @keyframes animate {
-    0% {
-        opacity: 0;
-        transform: rotate(45deg) translate(-20px, -20px);
-    }
-    50% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-        transform: rotate(45deg) translate(20px, 20px);
-    }
+  0% {
+    opacity: 0;
+    transform: rotate(45deg) translate(-8px, -8px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(45deg) translate(8px, 8px);
+  }
 }
 
-@media (max-width: 600px) {
-  .banner-actions p{
-        font-weight: 400;
-        font-size: 10px;
+@media (max-width: 768px) {
+  .banner {
+    min-height: 0;
+    background-color: #1c1c1c;
+  }
+
+  .overlay {
+    background: linear-gradient(rgba(28, 28, 28, 0.1), rgba(28, 28, 28, 0.45) 35%, #1c1c1c 61%);
+  }
+
+  .banner-top-img {
+    height: 62%;
+    object-position: 38% 0;
+  }
+
+  .banner-content {
+    padding: 250px 20px 30px;
   }
 
   .banner-heading {
-    font-size: 1.5em;
-    margin-bottom: 10px;
-   
+    font-size: clamp(32px, 10vw, 64px);
   }
-  
-  .banner-title{
-    font-size: 15px;
+
+  .banner-buttons {
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .banner-steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: 340px;
+    margin-top: 32px;
+    counter-reset: passo;
+    text-align: left;
+  }
+
+  .banner-steps li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 0;
+    font-size: 16px;
+    counter-increment: passo;
+  }
+
+  .banner-steps li::before {
+    content: counter(passo);
+    flex: 0 0 18px;
+    color: var(--caramel);
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .arrow {
+    display: none;
   }
 }

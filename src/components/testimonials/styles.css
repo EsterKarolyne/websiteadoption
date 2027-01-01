@@ -1,82 +1,48 @@
 .testimonials-container {
-    text-align: center;
-    padding: 30px 20px 30px;
-    background: url('/public/lines.jpg');
-    background-position: right;
-    height: 350px;
-    max-height: 430px;
-    overflow: hidden;
+  padding: 72px 24px;
+  background: url('/public/lines.jpg') right center / cover no-repeat;
+}
+
+.testimonials-container .title {
+  margin-top: 0;
+}
+
+.testimonial-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1040px;
+  margin: 40px auto 0;
+}
+
+.testimonial-card {
+  padding: 24px 28px 28px;
+  border-left: 4px solid var(--caramel);
+  background-color: #fffffff0;
+}
+
+.testimonial-title {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 24px;
+}
+
+@media (max-width: 768px) {
+  .testimonials-container {
+    padding: 52px 16px;
   }
-  .testimonial-title{
-    font-family:"Raleway", sans-serif;
-    font-size:20px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-    word-spacing:1px; 
-    font-weight:normal;
+
+  .testimonial-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 28px;
   }
-  .testimonial-text{
-    max-width: 400px;
-    font-family:"Raleway", sans-serif;
-    font-weight: 400;
-  }
-  .testimonial-cards{
-    padding: 11px;
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    margin: 0 auto;
-  }
+
   .testimonial-card {
-    background: #ffffff87;
-    border-radius: 10px;
     padding: 20px;
-    margin: 0 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    transition: transform 0.5s ease-in-out;
-    backdrop-filter: blur(10px);
-    min-width: 400px;
-    flex-shrink: 0;
-    animation: slideLeftToRight 7s linear infinite alternate;
-    
-
-  }
-  .testimonials-content-title{
-    font-family:"Raleway", sans-serif;
-    font-size:30px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-    word-spacing:1px; 
-    font-weight:normal;
   }
 
-  @keyframes slideLeftToRight {
-    0% {
-      transform: translateX(0);
-    }
-    50% {
-      transform: translateX(-50%); 
-    }
-    100% {
-      transform: translateX(0);
-    }
+  .testimonial-text {
+    font-size: 16px;
   }
-
-  @media screen and (max-width: 600px) {
-    .testimonials-content-title{
-      font-size: 20px;
-    }
-    .testimonial-title{
-      font-size: 15px;
-    }
-    .testimonial-text{
-      font-size: 12px;
-    }
-
-    .testimonial-cards{
-      overflow: auto;
-    }
-    
-  }
+}

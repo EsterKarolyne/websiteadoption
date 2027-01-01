@@ -29,8 +29,8 @@ const Testimonials: React.FC = () => {
 
 
   return (
-    <div className="testimonials-container" id='Depoimentos'>
-      <h2 className="testimonials-content-title">Depoimentos 💙</h2>
+    <section className="testimonials-container" id="Depoimentos">
+      <h2 className="title">Depoimentos 💙</h2>
         <div className="testimonial-cards">
           {testimonials.map((testimonial, index) => (
             <div key={index} className="testimonial-card">
@@ -39,7 +39,7 @@ const Testimonials: React.FC = () => {
             </div>
           ))}
         </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,172 +1,182 @@
-
-.animal-form-content{
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    height: 100%;
-    background: url('/public/cat.jpg');
-    padding: 30px;
-    background-size: cover;
-    background-position: bottom;
-    background-repeat: no-repeat;
+.animal-form-content {
+  padding: 72px 24px;
+  background: url('/public/cat.jpg') center bottom / cover no-repeat;
 }
+
 .animal-form {
-  font-family:"Raleway", sans-serif;
-  font-weight: regular;
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #ffffffb0;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
-  
-  .animal-form-title {
-  font-family:"Raleway", sans-serif;
-  text-align: center;
-  margin-bottom: 10px;
-  margin-top: 10px;
-  font-size: 40px;
-  background: url(https://www.shutterstock.com/shutterstock/photos/2128959116/display_1500/stock-vector-abstract-waving-particle-technology-background-design-abstract-wave-moving-dots-flow-particles-hi-2128959116.jpg);
-  background-size: 40%;
-  background-position: 50% 50%;
-  -webkit-background-clip: text;
-  color: rgba(0,0,0,0.08);
-  animation: zoomout 5s ease-in-out 500ms forwards infinite alternate;
-  }
+  width: 100%;
+  max-width: 720px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 36px 44px 44px;
+  border-radius: 6px 6px 14px 14px;
+  background-color: #fffffff2;
+}
 
-  @keyframes zoomout {
-    from {
-      background-size: 40%;
-    }
-    to {
-      background-size: 10%;
-    }
-  }
-.animal-form h4{
+.animal-form-title {
+  margin-top: 0;
+}
+
+.animal-form h3 {
+  margin: 30px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--caramel-dark);
+  font-size: 19px;
+}
+
+.animal-tutor-form,
+.animal-form-group.endereco,
+.animal-form-data {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+.animal-tutor-form {
+  margin-top: 16px;
+}
+
+.animal-form-group label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.animal-form-group input,
+.animal-form-group textarea {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #8b8580;
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.animal-form-group textarea {
+  display: block;
+  min-height: 120px;
+  max-height: 300px;
+  resize: vertical;
+}
+
+.animal-form-group input[type="file"] {
+  padding: 7px;
+}
+
+.animal-form-group input[type="file"]::file-selector-button {
+  min-height: 32px;
+  margin-right: 10px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 4px;
+  background-color: #e4dfd9;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photo-animal {
+  min-width: 0;
+}
+
+.photo-form {
+  display: block;
+  width: 100%;
+  height: 180px;
+  margin-top: 10px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.animal-sexo {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.animal-form-group .animal-sexo input {
+  position: absolute;
+  width: 1px;
+  min-height: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+}
+
+.animal-form-group .animal-sexo label {
+  flex: 1;
   margin: 0;
-  margin-top: 10px;
-  font-weight: 400;
-  font-family:"Raleway", sans-serif;
-}
-  .animal-form-group label {
-    display: block;
-    margin-bottom: 10px;
-    margin-top:10px;
-  }
-  .animal-form-group.endereco{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    width: 100%;
-  }
-  
-  .animal-form-group input,
-  .animal-form-group textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-sizing: border-box;
-    height: 30px;
-    
-  }
-  .animal-form-group input[type="radio"]{
-    height:15px;
-  }
-
-  .animal-form-group textarea {
-    resize: vertical; 
-    max-width: 100%; 
-    max-height: 100px;
-    min-height: 50px;
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box;
-  }
-  
-  .animal-form-button {
-    background-color: #111111;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1em;
-    transition: background-color 0.3s ease;
-    margin-top: 10px;
-    font-family:"Raleway", sans-serif;
-  }
-  
-  .animal-form-button:hover {
-    background-color: #00000082;
-  }
-
-  .animal-form-img
-  {
-    width: 100%;
-    height: 100%;
-    max-height: 890px;
-    object-fit: cover;
-    display: block;
-  }
-
-  .animal-tutor-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  
-  .endereco {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  
-  .animal-form-data {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-.photo-animal, .photo-form{
-  margin-top: 10px;
-  max-width: 150px;
-}
-.animal-sexo{
-  display: flex;
-  align-items: center;
-}
-.animal-porte{
-  display: flex;
-  align-items: center;
+  padding: 11px;
+  border: 1px solid #8b8580;
+  border-radius: 6px;
+  background-color: #fff;
+  text-align: center;
+  cursor: pointer;
 }
 
-.input-error {
-  border-color: red;
+.animal-form-group .animal-sexo input:checked + label {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: #fff;
+}
+
+.animal-form-group .animal-sexo input:focus-visible + label {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+.animal-form-button {
+  width: 100%;
+  margin-top: 24px;
+  background-color: var(--ink);
+  color: #fff;
+}
+
+.animal-form-button:hover {
+  background-color: #444;
+}
+
+.animal-form-button:disabled {
+  background-color: #666;
+  cursor: wait;
+}
+
+.success-message,
+.error-message {
+  margin-top: 14px;
+  font-weight: 700;
+  text-align: center;
 }
 
 .success-message {
-  color: green;
-  margin-top: 10px;
-  font-weight: bold;
+  color: var(--green);
 }
 
-@media (max-width:600px){
- .animal-form-title{
-    font-size: 30px;
- }
-  .animal-form-content{
-    padding: 10px;
+.error-message {
+  color: #b00000;
+}
+
+@media (max-width: 600px) {
+  .animal-form-content {
+    padding: 32px 12px;
   }
-  .animal-form{
-    padding: 10px;
+
+  .animal-form {
+    padding: 26px 18px 24px;
   }
-  .animal-form-group label{
-    font-size: 12px;
+
+  .animal-tutor-form,
+  .animal-form-group.endereco,
+  .animal-form-data {
+    grid-template-columns: 1fr;
   }
 }
