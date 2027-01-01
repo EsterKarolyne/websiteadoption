@@ -1,46 +1,43 @@
-# Getting Started with Create React App
+# Adote com um Clique
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Site que aproxima quem encontrou ou quer doar um animal de quem quer adotar. Atividade Extensionista III da Uninter, aplicada no bairro Olaria, em Nova Friburgo (RJ).
 
-## Available Scripts
+## O que o site faz
 
-In the project directory, you can run:
+- Lista os animais com foto, detalhes e status (disponível ou adotado).
+- Filtra a lista por status.
+- Abre uma conversa no WhatsApp com o responsável.
+- Recebe o cadastro de novos animais.
+- Leva ao formulário de opinião no Google Forms.
 
-### `npm start`
+## Como rodar
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```bash
+npm install
+npm start
+```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+O site abre em http://localhost:3000. A variável `REACT_APP_API_URL`, no arquivo `.env`, guarda o endereço da API.
 
-### `npm test`
+```bash
+npm test
+npm run build
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Como marcar um animal como adotado
 
-### `npm run build`
+1. Veja o código do animal. Ele vem na mensagem do link "Avisar que foi adotado" e no campo `animal_id` da API.
+2. Inclua o código em `src/config/adotados.json`, por exemplo `{ "ids": [4, 10] }`.
+3. Faça o commit e o push.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Se a API passar a devolver um campo `status` com o valor `adotado` ou `disponivel`, esse campo vale mais que a lista.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Como ligar o formulário de opinião
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Siga `docs/FORMULARIO.md` e cole o link em `formsUrl`, no arquivo `src/config/site.json`. A seção fica escondida enquanto o link está vazio.
 
-### `npm run eject`
+## Documentos
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- [Plano de gerência de configuração](docs/PLANO_GERENCIA_CONFIGURACAO.md)
+- [Formulário de opinião](docs/FORMULARIO.md)
+- [Histórico de versões](CHANGELOG.md)
